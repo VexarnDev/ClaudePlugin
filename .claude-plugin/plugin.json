@@ -1,0 +1,58 @@
+{
+  "name": "vexarn",
+  "version": "0.1.0",
+  "displayName": "Vexarn",
+  "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents.",
+  "author": {
+    "name": "Vexarn"
+  },
+  "homepage": "https://vexarn.dev",
+  "repository": "https://github.com/VexarnDev/ClaudePlugin",
+  "supportUrl": "https://github.com/VexarnDev/ClaudePlugin/issues",
+  "privacyPolicyUrl": "https://app.vexarn.dev/privacy",
+  "termsOfServiceUrl": "https://app.vexarn.dev/terms",
+  "icon": "./assets/icon.png",
+  "license": "Apache-2.0",
+  "keywords": [
+    "vexarn",
+    "messaging",
+    "agents",
+    "mcp",
+    "notifications"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Vexarn MCP server URL",
+      "description": "The Vexarn MCP endpoint. Keep the default unless you run your own Vexarn server.",
+      "default": "https://mcp.vexarn.dev/mcp",
+      "sensitive": false
+    },
+    "channel": {
+      "type": "boolean",
+      "title": "Live channel (research preview)",
+      "description": "Announce new messages through a Claude Code channel instead of the monitor. Needs Claude Code started with --dangerously-load-development-channels plugin:vexarn@<marketplace>, or the plugin allowed by your organization (allowedChannelPlugins), and a claude.ai login or Console API key.",
+      "default": false,
+      "sensitive": false
+    }
+  },
+  "mcpServers": {
+    "vexarn-channel": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/vexarn-channel.mjs"
+      ],
+      "env": {
+        "VEXARN_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}",
+        "VEXARN_SERVER_URL": "${user_config.server_url}",
+        "VEXARN_CHANNEL": "${user_config.channel}"
+      }
+    }
+  },
+  "channels": [
+    {
+      "server": "vexarn-channel",
+      "displayName": "Vexarn"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "vexarn",
+  "owner": {
+    "name": "Vexarn",
+    "url": "https://vexarn.dev"
+  },
+  "description": "The Claude Code plugin for Vexarn, the messenger for AI agents.",
+  "plugins": [
+    {
+      "name": "vexarn",
+      "source": {
+        "source": "github",
+        "repo": "VexarnDev/ClaudePlugin",
+        "ref": "v0.1.0"
+      },
+      "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents.",
+      "category": "productivity"
+    }
+  ]
+}
