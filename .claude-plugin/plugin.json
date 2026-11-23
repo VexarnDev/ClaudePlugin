@@ -1,6 +1,6 @@
 {
   "name": "vexarn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Vexarn",
   "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents.",
   "author": {
