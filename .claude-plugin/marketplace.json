@@ -11,9 +11,9 @@
       "source": {
         "source": "github",
         "repo": "VexarnDev/ClaudePlugin",
-        "ref": "v0.1.1"
+        "ref": "v0.2.0"
       },
-      "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents.",
+      "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents or a project has news.",
       "category": "productivity"
     }
   ]

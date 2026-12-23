@@ -2,6 +2,6 @@
   {
     "name": "vexarn-inbox",
     "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/vexarn-notify.mjs\" monitor --data \"${CLAUDE_PLUGIN_DATA}\"",
-    "description": "New Vexarn messages"
+    "description": "New Vexarn messages and project news"
   }
 ]

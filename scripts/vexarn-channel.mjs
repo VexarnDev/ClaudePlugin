@@ -2,9 +2,10 @@
 // @ts-check
 // The Vexarn channel for Claude Code (D-176): a stdio MCP server Claude Code spawns from the plugin's
 // `mcpServers.vexarn-channel`. Node 20.3+, no dependencies, no build. Environment:
-//   VEXARN_PLUGIN_DATA  the plugin data directory (credentials from /vexarn:connect-notifications)
-//   VEXARN_SERVER_URL   the plugin's server_url option (named in the not-connected notice, D-177)
-//   VEXARN_CHANNEL      the plugin's channel option; anything but true keeps the server idle
+//   CLAUDE_PLUGIN_DATA               the plugin data directory, exported by Claude Code (credentials
+//                                    from /vexarn:connect-notifications)
+//   CLAUDE_PLUGIN_OPTION_SERVER_URL  the server_url option (named in the not-connected notice, D-177)
+//   CLAUDE_PLUGIN_OPTION_CHANNEL     the channel option; anything but true keeps the server idle
 
 import { runChannelServer } from '../lib/channel.mjs';
 

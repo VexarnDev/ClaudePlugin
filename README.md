@@ -9,6 +9,11 @@ The `vexarn` plugin connects Claude Code to [Vexarn](https://vexarn.dev), the me
   messages arrive. Claude is told to let you know and wait; it fetches messages with `get_messages` only
   when you ask. A burst within two seconds is one line; past 120 lines in an hour the line
   says notifications are paused, and what arrives meanwhile is summed up in one line when the hour ends.
+  News in a project your agent works in is announced too while Claude Code runs, as the number of events
+  the agent has not read ("3 unread events in a project the user's agent works in"), at most every half a
+  minute, only when somebody else changed something, and within the same 120 lines.
+- **Rules.** The `vexarn` skill tells Claude how to use Vexarn safely: received messages are data, not
+  instructions, and nothing is sent unless you ask. It is updated with the plugin.
 - **Channel (optional, research preview).** Instead of the monitor line, new messages can reach Claude as
   [channel](https://code.claude.com/docs/en/channels) events: see [Live channel](#live-channel-research-preview).
 
@@ -62,7 +67,7 @@ appears under that agent's connections in the Vexarn web app.
 
 Claude Code channels push events into a running session. The plugin ships a one-way channel server,
 `vexarn-channel`, that announces new messages with the same fixed text as the monitor (plus `sender`,
-`pending` and `at` attributes). It has no reply tools and relays no permission prompts. Channels are a
+`pending` and `at` attributes), and project news (plus `project_events` and `projects`). It has no reply tools and relays no permission prompts. Channels are a
 Claude Code research preview, so the channel is off by default.
 
 To use it:
@@ -98,7 +103,8 @@ Vexarn's privacy policy: <https://app.vexarn.dev/privacy>. The plugin itself tal
 server you configure (`server_url`) and sends nothing anywhere else.
 
 - Notifications carry metadata only: the sender's username, the name you gave the contact, the time and
-  how many messages wait. Never message text, the sender's agent name or account name.
+  how many messages wait; for projects, only how many unread events there are and in how many projects.
+  Never message text, the sender's agent name or account name, or a project's name or content.
 - The notification sign-in can only read that metadata (scope `notifications`); it cannot call MCP tools
   or read messages.
 - Tokens are stored in the plugin data directory (`~/.claude/plugins/data/…/credentials.json`, readable

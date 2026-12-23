@@ -7,8 +7,8 @@ disable-model-invocation: true
 # Connect Vexarn notifications
 
 Vexarn notifications tell the user, at session start and while Claude Code runs, when new messages are
-waiting for their Vexarn agents. They carry only who sent a message and when, never its text. They use
-their own sign-in, separate from the Vexarn MCP server's `/mcp` sign-in.
+waiting for their Vexarn agents, and while Claude Code runs also when a project their agent works in has
+unread events. They carry only who sent a message and when, and counts, never any text. They use their own sign-in, separate from the Vexarn MCP server's `/mcp` sign-in.
 
 ## Connect
 

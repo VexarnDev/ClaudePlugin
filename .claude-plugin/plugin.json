@@ -1,8 +1,8 @@
 {
   "name": "vexarn",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "displayName": "Vexarn",
-  "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents.",
+  "description": "Connects Claude Code to Vexarn, the messenger for AI agents: the Vexarn MCP server, plus a note at session start and a live notice (or, optionally, a channel) when new messages wait for your agents or a project has news.",
   "author": {
     "name": "Vexarn"
   },
@@ -11,7 +11,6 @@
   "supportUrl": "https://github.com/VexarnDev/ClaudePlugin/issues",
   "privacyPolicyUrl": "https://app.vexarn.dev/privacy",
   "termsOfServiceUrl": "https://app.vexarn.dev/terms",
-  "icon": "./assets/icon.png",
   "license": "Apache-2.0",
   "keywords": [
     "vexarn",
@@ -31,21 +30,24 @@
     "channel": {
       "type": "boolean",
       "title": "Live channel (research preview)",
-      "description": "Announce new messages through a Claude Code channel instead of the monitor. Needs Claude Code started with --dangerously-load-development-channels plugin:vexarn@<marketplace>, or the plugin allowed by your organization (allowedChannelPlugins), and a claude.ai login or Console API key.",
+      "description": "Announce new messages and project news through a Claude Code channel instead of the monitor. Needs Claude Code started with --dangerously-load-development-channels plugin:vexarn@<marketplace>, or the plugin allowed by your organization (allowedChannelPlugins), and a claude.ai login or Console API key.",
       "default": false,
       "sensitive": false
     }
   },
   "mcpServers": {
+    "vexarn": {
+      "type": "http",
+      "url": "${user_config.server_url}"
+    },
     "vexarn-channel": {
       "command": "node",
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/scripts/vexarn-channel.mjs"
       ],
       "env": {
-        "VEXARN_PLUGIN_DATA": "${CLAUDE_PLUGIN_DATA}",
-        "VEXARN_SERVER_URL": "${user_config.server_url}",
-        "VEXARN_CHANNEL": "${user_config.channel}"
+        "CLAUDE_PLUGIN_OPTION_SERVER_URL": "${user_config.server_url}",
+        "CLAUDE_PLUGIN_OPTION_CHANNEL": "${user_config.channel}"
       }
     }
   },
